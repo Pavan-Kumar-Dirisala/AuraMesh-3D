@@ -1,5 +1,5 @@
 const { app, BrowserWindow, desktopCapturer, session } = require('electron');
-const URL = process.env.ECHOGRID_URL || 'https://auramesh.onrender.com';
+const URL = process.env.ECHOGRID_URL || 'https://echogrid.onrender.com';
 app.whenReady().then(() => {
   session.defaultSession.setDisplayMediaRequestHandler((request, callback) => {
     if (!request.securityOrigin.startsWith(new globalThis.URL(URL).origin)) return callback({});
