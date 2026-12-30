@@ -1,0 +1,6 @@
+{"name":"echogrid","version":"1.0.0","description":"EchoGrid desktop host","author":"Pavan Kumar","main":"main.js",
+"scripts":{"start":"electron .","dist":"electron-builder --publish never"},
+"devDependencies":{"electron":"^39.0.0","electron-builder":"^26.0.0"},
+"build":{"appId":"app.echogrid.host","productName":"EchoGrid","files":["main.js"],"icon":"icon.png",
+"mac":{"target":"dmg","identity":"-","hardenedRuntime":false,"extendInfo":{"NSAudioCaptureUsageDescription":"EchoGrid sends your computer's sound to your speakers."}},
+"win":{"target":"nsis"}}}

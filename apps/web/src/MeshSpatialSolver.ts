@@ -1,5 +1,5 @@
 export type Tag = 'sub' | 'vocal' | 'full';
-export type Mode = 'cinema_3d' | 'orbit_8d' | 'party_sync';
+export type Mode = 'together' | 'cinema_3d' | 'orbit_8d' | 'party_sync';
 /** metres, listener at origin, +y = screen, +x = right, z = height above ear */
 export interface Speaker { id: string; x: number; y: number; z: number; tags: Tag[]; muted?: boolean }
 export interface Mix { low: number; center: number; side: number; ambience: number; delayMs: number; role: string }

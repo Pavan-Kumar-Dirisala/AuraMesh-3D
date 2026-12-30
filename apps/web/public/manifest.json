@@ -1,1 +1,1 @@
-{"name":"AuraMesh 3D","short_name":"AuraMesh","start_url":"/?view=node","display":"standalone","background_color":"#0d1b22","theme_color":"#0d1b22"}
+{"name":"EchoGrid","short_name":"EchoGrid","start_url":"/","display":"standalone","background_color":"#15122a","theme_color":"#15122a","icons":[{"src":"/icon-192.png","sizes":"192x192","type":"image/png"},{"src":"/icon-512.png","sizes":"512x512","type":"image/png"}]}

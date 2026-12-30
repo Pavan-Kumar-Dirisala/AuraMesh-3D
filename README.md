@@ -1,4 +1,4 @@
-# AuraMesh 3D, stage 1
+# EchoGrid, stage 1
 ```mermaid
 flowchart LR
   H[Host tab capture] -- PCM + pts --> A[FastAPI relay + clock]

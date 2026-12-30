@@ -11,14 +11,14 @@ try:
             g.add_init_script("""navigator.mediaDevices && (navigator.mediaDevices.getDisplayMedia = async () => {
               const c = new AudioContext(), o = c.createOscillator(), d = c.createMediaStreamDestination(); o.connect(d); o.start(); return d.stream; })""")
             g.goto("http://localhost:8766/?room=e2e&view=" + q); return g
-        sim = page("sim"); sim.get_by_text("5 speakers").click(); assert sim.get_by_text("Center: low").count()
-        host = page("host"); host.get_by_text("Connected").wait_for()
+        sim = page(""); assert sim.get_by_text("Partner").count()
+        host = page("host"); host.get_by_text("0 connected").wait_for()
         nodes = [page("node"), page("node")]
-        for n in nodes: n.get_by_role("button", name="Join room").click()
-        host.get_by_text("Auto-assign").click(); host.get_by_text("Share tab audio").click()
-        for n in nodes: n.get_by_text("clock round trip").wait_for(timeout=8000); print(n.locator("p").first.inner_text())
-        time.sleep(1); print("meters", host.eval_on_selector_all("meter", "m => m.map(x => +x.value.toFixed(2))"))
-        nodes[1].close(); time.sleep(1); assert host.locator("input[type=range]").count() == 1
+        for n in nodes: n.get_by_role("button", name="Start listening").click()
+        host.get_by_text("Share computer audio").click()
+        for n in nodes: n.get_by_text("Playing in stereo").wait_for(timeout=8000); print("playing")
+        host.get_by_text("Cinema 3D").click(); nodes[0].get_by_text("You are front").wait_for(); host.screenshot(path="/tmp/host.png", full_page=True)
+        nodes[1].close(); host.get_by_text("1 connected").wait_for()
         print("errors", errs); b.close()
 finally:
     srv.terminate()

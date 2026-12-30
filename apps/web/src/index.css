@@ -1,2 +1,20 @@
+@import url('https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Unbounded:wght@600&display=swap');
 @import "tailwindcss";
-body{background:#0d1b22;color:#dcecea;color-scheme:dark}
+@theme { --color-ink:#15122a; --color-surface:#262047; --color-coral:#ff7a59; --color-aqua:#5ce1d6; }
+body{background:var(--color-ink);color:#ece9ff;font-family:Figtree,system-ui,sans-serif;color-scheme:dark;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+@layer components{
+.brand,h2{font-family:Unbounded,system-ui,sans-serif}
+.brand{font-size:1.4rem;color:var(--color-aqua)}
+.card{background:var(--color-surface);border-radius:1.5rem;padding:1.25rem;display:flex;flex-direction:column;gap:.75rem}
+.choice{display:flex;flex-direction:column;width:100%;border-radius:1.25rem;padding:1.1rem;cursor:pointer}
+.choice b{font:600 1.2rem Unbounded,system-ui,sans-serif}
+.btn{border:1px solid var(--color-aqua);border-radius:999px;padding:.6rem 1.2rem;cursor:pointer}
+.btn:disabled{opacity:.4}
+.tile{display:flex;flex-direction:column;text-align:left;border:2px solid #4a4180;border-radius:1rem;padding:.75rem;font-size:.85rem;cursor:pointer}
+.tile[aria-pressed=true]{border-color:var(--color-coral);background:#3a2a4d}
+.rings{width:9rem;height:9rem;margin:1rem auto;border-radius:50%;background:repeating-radial-gradient(circle,var(--color-coral) 0 3px,transparent 3px 18px)}
+.rings.live{animation:pulse 1.2s ease-in-out infinite alternate}
+input[type=range]{width:100%;accent-color:var(--color-coral)}
+}
+@keyframes pulse{to{transform:scale(1.08)}}
+@media (prefers-reduced-motion:reduce){.rings.live{animation:none}}
