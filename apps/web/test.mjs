@@ -1,0 +1,14 @@
+import assert from 'node:assert';
+import { solve } from './src/MeshSpatialSolver.ts';
+const at = (id, d, tags = ['full']) => ({ id, x: 2 * Math.sin(d * Math.PI / 180), y: 2 * Math.cos(d * Math.PI / 180), z: 0, tags });
+const power = (m, k) => Object.values(m).reduce((a, v) => a + v[k] ** 2, 0);
+const room = [at('l', -30), at('r', 30), at('s', 0, ['sub']), at('b', 180)];
+for (const mode of ['cinema_3d', 'orbit_8d']) assert(Math.abs(power(solve(room, mode, 1.3), 'center') - 1) < 1e-6);
+let m = solve(room, 'cinema_3d');
+assert(m.s.low === 1 && m.l.side < 0 && m.r.side > 0);
+m = solve(room.map(s => ({ ...s, muted: s.id === 's' })), 'cinema_3d');
+assert(Math.abs(power(m, 'low') - 1) < 1e-6 && m.l.low > 0);
+m = solve([at('s', 0, ['sub'])], 'cinema_3d');
+assert(m.s.center === 1 && m.s.low === 1);
+assert.deepStrictEqual(solve([], 'party_sync'), {});
+console.log('solver ok');

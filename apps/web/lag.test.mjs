@@ -1,0 +1,1 @@
+import assert from 'node:assert';import {lag} from './src/calibrate.ts';const ref=Float32Array.from({length:200},(_,i)=>Math.sin(i*i/50)),rec=new Float32Array(2000);rec.set(ref,731);assert.equal(lag(rec,ref),731);console.log('lag ok')

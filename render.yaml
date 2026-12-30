@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: auramesh
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
