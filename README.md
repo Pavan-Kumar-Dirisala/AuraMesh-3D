@@ -1,28 +1,76 @@
-# EchoGrid, stage 1
-```mermaid
-flowchart LR
-  H[Host tab capture] -- PCM + pts --> A[FastAPI relay + clock]
-  H -- layout + mode --> A
-  A --> P[Phone: solver + Web Audio graph] --> S[Bluetooth speaker]
+
+# EchoGrid
+
+Spatial audio and 3D room-mesh platform organized as a monorepo with web, desktop, mobile, and Python backend services.
+
+
+## Architecture & Repository Layout
+
+- `apps/web/` — React + TypeScript + Vite frontend featuring spatial/room visualization (`RoomCanvas.tsx`, `MeshSpatialSolver.ts`), audio processing (`audio.ts`), calibration (`calibrate.ts`), networking (`net.ts`), PWA assets (`manifest.json`, `sw.js`), and lag/UI tests (`lag.test.mjs`, `test.mjs`).
+- `apps/api/` — Python relay/backend service (`main.py`, `test_relay.py`, `Dockerfile`).
+- `apps/ai-upmixer/` — Python AI audio upmixing service (`upmixer.py`, `test_upmixer.py`, `Dockerfile`).
+- `apps/host-agent/` — Python host-side agent (`agent.py`).
+- `apps/desktop/` — Desktop application wrapper (`main.js`, `package.json`, `icon.png`).
+- `apps/mobile/` — Mobile client built with Capacitor (`capacitor.config.json`, `permissions.sh`, `www/index.html`, `assets/icon-only.png`).
+- `.github/workflows/` — Automated CI/CD pipelines for Android (`android.yml`) and Desktop (`desktop.yml`).
+- Root deployment & test files — `Dockerfile`, `docker-compose.yml`, `render.yaml`, `vercel.json`, `e2e.py`, and `.env.example`.
+
+## Getting Started
+
+### 1. Environment Configuration
+Copy `.env.example` to `.env` and populate required secrets/endpoints:
+
+```bash
+cp .env.example .env
+
 ```
-## Local
-`docker compose up --build`, then open http://localhost:5173
 
-On the host computer use `http://localhost:5173/?view=host&room=demo` (capture needs localhost or HTTPS; use Chrome or Edge).
-On phones use `http://<host-LAN-IP>:5173/?view=node&room=demo`.
-Wake Lock needs HTTPS, so over plain LAN HTTP turn off auto-lock on the phone.
+### 2. Local Development (Docker Compose)
 
-## Cloud
-1. Render: New > Blueprint > this repo (uses render.yaml).
-2. Vercel: `npx vercel env add VITE_API_WS production` (value `wss://<api>.onrender.com`), then `npx vercel --prod`.
+If you want to bring up containerized services together:
 
-## Limits
-- No authentication: anyone with the room code can join, or host if no host is connected.
-- Raw PCM is about 1.5 Mbit/s per phone.
-- Bluetooth latency differs per speaker: set each phone's sync offset by ear.
+```bash
+docker compose up --build
 
-## Host agent
-From apps/host-agent: `pip install -r requirements.txt`, `python agent.py wss://<server> demo`. It replaces the browser host; without a saved layout each phone plays a centre mix.
+```
 
-## Not wired up
-The stem worker (apps/ai-upmixer) is tested on its own but does not feed live playback yet.
+### 3. Web App
+
+```bash
+cd apps/web
+npm install
+npm run dev
+
+```
+
+### 4. Python Services (`api`, `ai-upmixer`, `host-agent`)
+
+Create an isolated environment per service and install dependencies from each service's `requirements.txt`:
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+
+```
+
+### 5. Desktop & Mobile
+
+* **Desktop (`apps/desktop`):** Inspect `package.json` for build/start scripts; CI runs via `.github/workflows/desktop.yml`.
+* **Mobile (`apps/mobile`):** Install dependencies (`npm ci`), review `permissions.sh` and `capacitor.config.json`, and sync native projects; CI runs via `.github/workflows/android.yml`.
+
+## Testing
+
+* **Web tests:** `lag.test.mjs` and `test.mjs` in `apps/web/`
+* **API relay tests:** `apps/api/test_relay.py`
+* **AI upmixer tests:** `apps/ai-upmixer/test_upmixer.py`
+* **End-to-end checks:** `e2e.py` at the repository root
+
+## Deployment
+
+* **Web:** `apps/web/Dockerfile`, `vercel.json`
+* **Containers / Multi-service:** `Dockerfile`, `docker-compose.yml`, `apps/api/Dockerfile`, `apps/ai-upmixer/Dockerfile`
+* **Managed PaaS:** `render.yaml`
+
+```
+
